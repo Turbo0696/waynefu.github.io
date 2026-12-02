@@ -12,10 +12,10 @@ echo "--- current status ---"
 git status
 
 echo "--- staging all changes ---"
-git add cybertruck-after-discontinuation.html index.html journal.html push.sh
+git add china-national-sword.html sword-figures index.html journal3.html push.sh
 
 echo "--- committing ---"
-git commit -m "feat(journal): add Cybertruck discontinuation post"
+git commit -m "feat(journal): add China National Sword scrap trade note"
 
 echo "--- pushing to origin/main ---"
 echo "(A browser window may open for GitHub authentication — click Authorize.)"
