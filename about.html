@@ -22,7 +22,8 @@
     .latest-col{border-right:1px solid var(--border);padding-right:2rem;}
     .latest-col h3{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:0.5rem;}
     .latest-col{display:flex;flex-direction:column;}
-    .latest-item{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:0.8rem 0;border-bottom:1px solid var(--border);}
+    .latest-item{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:0.8rem 0;border-bottom:1px solid var(--border);}
+    .latest-item:first-of-type{padding-top:0.2rem;}
     .latest-item:last-of-type{border-bottom:none;}
     .latest-date{display:block;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;color:var(--maize-deep);margin-bottom:0.25rem;}
     .latest-item a{font-family:var(--display);font-size:0.98rem;line-height:1.3;color:var(--ink);font-weight:600;}
@@ -195,6 +196,29 @@
         box.appendChild(d); dots.push(d);
       });
       start();
+    })();
+  </script>
+  <script>
+    // Latest column: pull the 5 newest entries from latest.html (static list above is the fallback).
+    (function(){
+      var col=document.querySelector('.latest-col'); if(!col) return;
+      var N=5;
+      function abbr(t){return t.replace(/(January|February|March|April|May|June|July|August|September|October|November|December)/g,function(m){return m.slice(0,3);}).toUpperCase();}
+      fetch('latest.html').then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var entries=[].slice.call(doc.querySelectorAll('.journal-entry')).slice(0,N), items=[];
+        entries.forEach(function(e){
+          var a=e.querySelector('.entry-title a'), d=e.querySelector('.entry-date'); if(!a||!d) return;
+          var div=document.createElement('div'); div.className='latest-item';
+          var sp=document.createElement('span'); sp.className='latest-date'; sp.textContent=abbr(d.textContent.trim());
+          var l=document.createElement('a'); l.href=a.getAttribute('href'); l.textContent=a.textContent.trim();
+          div.appendChild(sp); div.appendChild(l); items.push(div);
+        });
+        if(!items.length) return;
+        col.querySelectorAll('.latest-item').forEach(function(x){x.remove();});
+        var more=col.querySelector('.latest-more');
+        items.forEach(function(x){col.insertBefore(x,more);});
+      }).catch(function(){});
     })();
   </script>
   <script src="nav.js"></script>

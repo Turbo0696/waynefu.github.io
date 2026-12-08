@@ -15,7 +15,7 @@ echo "--- staging all changes ---"
 git add about.html push.sh
 
 echo "--- committing ---"
-git commit -m "style(about): spread Latest entries evenly down the left column"
+git commit -m "style(about): tighten gap between Latest header and first entry"
 
 echo "--- pushing to origin/main ---"
 echo "(A browser window may open for GitHub authentication — click Authorize.)"
