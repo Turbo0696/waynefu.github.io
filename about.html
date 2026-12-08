@@ -36,6 +36,9 @@
     .page-about .about-body{padding-top:1.75rem;padding-bottom:1.25rem;}
     .about-bio p:last-child{margin-bottom:0;}
     .page-about{padding-bottom:0;}
+    .rotator{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;}
+    .rot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
+    .rot-img.active{opacity:1;}
     @media (max-width:900px){
       .page-about .about-body{grid-template-columns:1fr;gap:2rem;}
       .latest-col{border-right:none;padding-right:0;border-bottom:1px solid var(--border);padding-bottom:1.5rem;}
@@ -90,8 +93,11 @@
           College of Business · University of Michigan-Dearborn
         </p>
       </div>
-      <div class="hero-photo">
-        <img src="photo2.jpg" alt="Wayne Fu, PhD" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;border:1px solid var(--border);">
+      <div class="hero-photo rotator">
+        <img class="rot-img active" src="photo2.jpg" alt="Wayne Fu, PhD" style="object-position:center 15%;">
+        <img class="rot-img" src="photo4.jpg" alt="Wayne Fu teaching in the trading lab" loading="lazy">
+        <img class="rot-img" src="photo3.jpg" alt="Wayne Fu, PhD" loading="lazy">
+        <img class="rot-img" src="photo.jpg" alt="Wayne Fu presenting research" style="object-position:center 30%;" loading="lazy">
       </div>
 
 
@@ -119,7 +125,7 @@
 
         <p>My research centers on operational strategies that shape firms' environmental and sustainability performance — particularly how information dissemination, transparency, and supply chain decisions influence outcomes. My work spans Corporate Social Responsibility, Modeling and Optimization, and Sustainable Operations, drawing on empirical methods grounded in archival data.</p>
 
-		<p>Here, I maintain two journals tracking current developments in the areas I follow closely — one on Aftermarket Dynamics (warranty design, right to repair, reverse logistics, and circular economy) and one on Chemical Use &amp; Disclosure in business. These are informal, updated periodically, and open to anyone interested in following along.</p>
+		<p>Here, I maintain three journals tracking current developments in the areas I follow closely — one on Aftermarket Dynamics (warranty design, right to repair, reverse logistics, and circular economy), one on Chemical Use &amp; Disclosure in business, and a catch-all, Whatever Intriguing, for data curiosities and short analyses that don't fit elsewhere. These are informal, updated periodically, and open to anyone interested in following along.</p>
 
         <p>Feel free to reach out if you'd like to discuss research, collaborate, or explore questions in sustainable operations and supply chain.</p>
       </div>
@@ -163,6 +169,14 @@
     <p>© 2026 Wayne Fu · University of Michigan-Dearborn · <a href="mailto:waynefu@umich.edu">waynefu@umich.edu</a></p>
   </footer>
 
+  <script>
+    (function(){
+      var imgs=document.querySelectorAll('.rot-img'); if(imgs.length<2) return;
+      var i=0; setInterval(function(){
+        imgs[i].classList.remove('active'); i=(i+1)%imgs.length; imgs[i].classList.add('active');
+      },5000);
+    })();
+  </script>
   <script src="nav.js"></script>
 </body>
 </html>
