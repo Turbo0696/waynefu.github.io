@@ -682,6 +682,7 @@ main { flex: 1; }
 }
 
 .entry-title { font-size: clamp(1.3rem, 3vw, 1.75rem); margin-bottom: 1.5rem; }
+.entry-title a { color: inherit; } /* linked titles match plain titles */
 
 .entry-body p { margin-bottom: 1.1rem; font-size: 1rem; max-width: 680px; }
 .entry-body h3 {

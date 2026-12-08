@@ -12,10 +12,10 @@ echo "--- current status ---"
 git status
 
 echo "--- staging all changes ---"
-git add about.html push.sh
+git add about.html style.css push.sh
 
 echo "--- committing ---"
-git commit -m "style(about): tighten gap between Latest header and first entry"
+git commit -m "style: tighten About Latest column; make linked entry titles match plain titles"
 
 echo "--- pushing to origin/main ---"
 echo "(A browser window may open for GitHub authentication — click Authorize.)"
