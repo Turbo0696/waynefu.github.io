@@ -39,6 +39,11 @@
     .rotator{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;}
     .rot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;}
     .rot-img.active{opacity:1;}
+    .rot-dots{display:flex;justify-content:center;gap:0.55rem;margin-top:0.7rem;}
+    .rot-dot{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--accent);background:transparent;cursor:pointer;transition:background .2s;}
+    .rot-dot.active{background:var(--accent);}
+    .rot-dot:hover{background:var(--accent-light);}
+    .rot-dot.active:hover{background:var(--accent);}
     @media (max-width:900px){
       .page-about .about-body{grid-template-columns:1fr;gap:2rem;}
       .latest-col{border-right:none;padding-right:0;border-bottom:1px solid var(--border);padding-bottom:1.5rem;}
@@ -54,7 +59,6 @@
       <div class="nav-name"><a href="about.html">Wayne Fu</a></div>
     </div>
     <ul class="nav-links">
-      <li><a href="index.html">Latest</a></li>
       <li><a href="about.html" class="active">About</a></li>
       <li class="nav-dropdown">
         <span class="nav-dropdown-label">Journals ▾</span>
@@ -93,11 +97,14 @@
           College of Business · University of Michigan-Dearborn
         </p>
       </div>
-      <div class="hero-photo rotator">
+      <div class="hero-photo">
+        <div class="rotator">
         <img class="rot-img active" src="photo2.jpg" alt="Wayne Fu, PhD" style="object-position:center 15%;">
         <img class="rot-img" src="photo4.jpg" alt="Wayne Fu teaching in the trading lab" loading="lazy">
         <img class="rot-img" src="photo3.jpg" alt="Wayne Fu, PhD" loading="lazy">
         <img class="rot-img" src="photo.jpg" alt="Wayne Fu presenting research" style="object-position:center 30%;" loading="lazy">
+        </div>
+        <div class="rot-dots" role="tablist" aria-label="Photo selector"></div>
       </div>
 
 
@@ -112,7 +119,7 @@
         <div class="latest-item"><span class="latest-date">NOV 17, 2026</span><a href="cybertruck-after-discontinuation.html">What Happens to a Connected Truck After It's Discontinued?</a></div>
         <div class="latest-item"><span class="latest-date">OCT 16, 2026</span><a href="repairability-trend.html">Are Consumer Electronics Getting More Repairable?</a></div>
         <div class="latest-item"><span class="latest-date">SEP 2026</span><a href="business-survival-rates.html">What "Michigan Ranks #5" Actually Tells You</a></div>
-        <a class="latest-more" href="index.html">All latest →</a>
+        <a class="latest-more" href="latest.html">All latest →</a>
       </aside>
 
       <div class="about-bio">
@@ -171,10 +178,22 @@
 
   <script>
     (function(){
-      var imgs=document.querySelectorAll('.rot-img'); if(imgs.length<2) return;
-      var i=0; setInterval(function(){
-        imgs[i].classList.remove('active'); i=(i+1)%imgs.length; imgs[i].classList.add('active');
-      },5000);
+      var imgs=document.querySelectorAll('.rot-img'), box=document.querySelector('.rot-dots');
+      if(imgs.length<2||!box) return;
+      var i=0, dots=[], timer;
+      function show(n){
+        imgs[i].classList.remove('active'); dots[i].classList.remove('active');
+        i=(n+imgs.length)%imgs.length;
+        imgs[i].classList.add('active'); dots[i].classList.add('active');
+      }
+      function start(){ clearInterval(timer); timer=setInterval(function(){show(i+1);},5000); }
+      imgs.forEach(function(_,n){
+        var d=document.createElement('button'); d.type='button'; d.className='rot-dot'+(n===0?' active':'');
+        d.setAttribute('aria-label','Show photo '+(n+1));
+        d.addEventListener('click',function(){show(n);start();});
+        box.appendChild(d); dots.push(d);
+      });
+      start();
     })();
   </script>
   <script src="nav.js"></script>

@@ -12,10 +12,10 @@ echo "--- current status ---"
 git status
 
 echo "--- staging all changes ---"
-git add about.html photo3.jpg photo4.jpg push.sh
+git add about.html index.html latest.html business-survival-rates.html china-national-sword.html cybertruck-after-discontinuation.html industry.html journal.html journal2.html journal3.html publications.html repairability-trend.html research.html spl-ranking-rule.html teaching.html work.html push.sh
 
 echo "--- committing ---"
-git commit -m "feat(about): merge latest into about, rotating hero photos, compact layout"
+git commit -m "feat(nav): remove Latest from menu, make About the default page, move feed to latest.html"
 
 echo "--- pushing to origin/main ---"
 echo "(A browser window may open for GitHub authentication — click Authorize.)"
